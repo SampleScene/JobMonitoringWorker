@@ -1,5 +1,4 @@
-﻿
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace JobMonitoringWorker.Models
 {
@@ -7,5 +6,10 @@ namespace JobMonitoringWorker.Models
     {
         [Key]
         public string Id { get; set; }
+
+        public SeenVacancy(string id)
+        {
+            Id = id;
+        }
     }
 }

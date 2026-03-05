@@ -2,6 +2,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Encodings.Web;
 using JobMonitoringWorker.Domain;
+using JobMonitoringWorker.Data;
 
 namespace JobMonitoringWorker
 {
@@ -9,11 +10,13 @@ namespace JobMonitoringWorker
     {
         private readonly ILogger<Worker> _logger;
         private readonly HttpClient _httpClient;
+        private readonly AppDbContext _appDbContext;
 
-        public Worker(ILogger<Worker> logger, IHttpClientFactory httpClientFactory)
+        public Worker(ILogger<Worker> logger, IHttpClientFactory httpClientFactory, AppDbContext context)
         {
             _logger = logger;
             _httpClient = httpClientFactory.CreateClient();
+            _appDbContext = context;
         }
 
         protected override async Task ExecuteAsync(CancellationToken stoppingToken)
@@ -49,8 +52,6 @@ namespace JobMonitoringWorker
                     }
                 }
 
-
-               
             }
             catch (Exception ex)
             {
